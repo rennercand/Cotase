@@ -1,0 +1,7 @@
+cnpj;nome;municipio;uf;cnae;status;fonte;url;tipo
+00000000000001;Produtor fictício A;Ibiúna;SP;0121101;ATIVA;DEMO;;fornecedor
+00000000000002;Restaurante fictício B;São Roque;SP;5611201;ATIVA;DEMO;;comprador
+00000000000003;Distribuidora fictícia C;Mairinque;SP;4633801;ATIVA;DEMO;;ambos
+00000000000004;Mercado fictício D;Piedade;SP;4712100;ATIVA;DEMO;;comprador
+00000000000005;Empresa fictícia fora do nicho;Ibiúna;SP;6201501;ATIVA;DEMO;;
+00000000000002;Restaurante fictício B;São Roque;SP;5611201;ATIVA;DEMO;;comprador

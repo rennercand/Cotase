@@ -1,0 +1,86 @@
+{
+  "uf": "SP",
+  "cities": {
+    "Ibiúna": 30,
+    "Piedade": 30,
+    "São Roque": 30,
+    "Mairinque": 30,
+    "Sorocaba": 15,
+    "Alumínio": 10,
+    "Araçariguama": 10
+  },
+  "rules": [
+    {
+      "prefix": "011",
+      "category": "Produção agrícola",
+      "role": "fornecedor",
+      "weight": 35
+    },
+    {
+      "prefix": "012",
+      "category": "Horticultura e floricultura",
+      "role": "fornecedor",
+      "weight": 45
+    },
+    {
+      "prefix": "013",
+      "category": "Culturas permanentes",
+      "role": "fornecedor",
+      "weight": 35
+    },
+    {
+      "prefix": "015",
+      "category": "Pecuária",
+      "role": "fornecedor",
+      "weight": 30
+    },
+    {
+      "prefix": "10",
+      "category": "Fabricação de alimentos",
+      "role": "ambos",
+      "weight": 35
+    },
+    {
+      "prefix": "17",
+      "category": "Papel e embalagens",
+      "role": "fornecedor",
+      "weight": 25
+    },
+    {
+      "prefix": "222",
+      "category": "Produtos plásticos",
+      "role": "fornecedor",
+      "weight": 20
+    },
+    {
+      "prefix": "463",
+      "category": "Atacado de alimentos",
+      "role": "ambos",
+      "weight": 40
+    },
+    {
+      "prefix": "472",
+      "category": "Varejo de alimentos",
+      "role": "comprador",
+      "weight": 40
+    },
+    {
+      "prefix": "471",
+      "category": "Mercados e varejo geral",
+      "role": "comprador",
+      "weight": 35
+    },
+    {
+      "prefix": "561",
+      "category": "Restaurantes e alimentação",
+      "role": "comprador",
+      "weight": 45
+    },
+    {
+      "prefix": "562",
+      "category": "Serviços de alimentação",
+      "role": "comprador",
+      "weight": 35
+    }
+  ]
+}
