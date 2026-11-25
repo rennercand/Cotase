@@ -1,6 +1,6 @@
 # Cotase
 
-Rede de fornecimento B2B independente da CandTech. Monorepositório privado com três módulos independentes: robô Python, site estático e prospecção interna.
+Comparador de custo real de abastecimento B2B, independente da CandTech. Monorepositório privado com três módulos independentes: robô Python, site estático e prospecção interna.
 
 ## Teste local
 ```bash
@@ -16,3 +16,6 @@ Leia [CONTEXTO_CODEX.md](CONTEXTO_CODEX.md), [FONTES.md](cotacao-robo/FONTES.md)
 
 ## Prospecção interna
 Veja [cotase-leads/README.md](cotase-leads/README.md) e [estratégia de aquisição](cotase-leads/ESTRATEGIA_LEADS.md). Execute `cd cotase-leads && python -m unittest -v && python leads.py --demo`. Saídas locais privadas em exports/; nenhum contato automático.
+
+## Direção do produto
+Leia [PRODUTO](docs/PRODUTO.md), [ROADMAP](docs/ROADMAP.md), [TESTES](docs/TESTES.md) e [SEGURANÇA](docs/SEGURANCA.md). Compare ofertas fictícias em `/comparar.html`; referências públicas não são ofertas. Execute `node --test cotacao-web/tests/*.test.mjs` na raiz.

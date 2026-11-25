@@ -25,3 +25,6 @@ Sem disparos em massa ou promessas de venda. Não publicar catálogo/contato sem
 
 ## Experimento de 14 dias
 10 produtores, 15 compradores, 5 tabelas autorizadas, 5 conexões comerciais reais; testar disposição de 3 fornecedores para pagar por divulgação. Acompanhar conversão por etapa, solicitações reais, respostas, compradores recorrentes, custo por lead e receita eventual. Não gastar com anúncios antes de validar aquisição orgânica.
+
+## Foco revisado
+Prospecção deve buscar catálogos autorizados com condições reais de compra e compradores dispostos a comparar cestas. Medir economia confirmada, não apenas cadastros. A comparação de custo total é o produto central; ver ../docs/PRODUTO.md.
