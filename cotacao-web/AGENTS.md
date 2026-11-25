@@ -1,0 +1,2 @@
+# Instruções para Codex
+Projeto independente da CandTech. O MVP é um site estático para provar valor sem dependências. Evoluir para Next.js/TypeScript + PostgreSQL/Neon se necessário. Manter contrato v1 do robô e separação entre referências, ofertas e patrocinados. Implementar SEO por produto/praça, páginas de histórico, cadastro assistido de produtores, ofertas/demandas, contato WhatsApp e posteriormente anúncios CPC com antifraude. Não cobrar compradores e não publicar fontes sem autorização comercial. Ver FONTES.md. Não alterar CandTech.
