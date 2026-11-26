@@ -7,7 +7,7 @@ python -m unittest discover -s cotase-leads -v
 node --test cotacao-web/tests/*.test.mjs
 python -m http.server 8000 --bind 127.0.0.1 --directory cotacao-web
 ```
-Abrir http://127.0.0.1:8000/comparar.html. Validar pesquisa, navegação, rótulo DEMONSTRAÇÃO, unidades, teclado, celular, frete, quantidade mínima, ausência de ofertas e histórico. Node 20+ e Python 3.10+. Testes preparados, não declarar aprovação sem executar. Usar CI em PR e main após configurar GitHub Actions; sem secrets de produção.
+Abrir http://127.0.0.1:8000/index.html. Validar pesquisa, navegação, rótulo DEMONSTRAÇÃO, unidades, teclado, celular, frete, quantidade mínima, ausência de ofertas e histórico. Node 20+ e Python 3.10+. Testes preparados, não declarar aprovação sem executar. Usar CI em PR e main após configurar GitHub Actions; sem secrets de produção.
 
 ## Matriz
 | Camada | Cenários |
@@ -34,3 +34,6 @@ Usar mocks/fixtures e banco descartável. Simular: rede offline, timeout, HTTP 4
 
 ## Aceite e relatório
 Registrar versão/commit, ambiente, dataset, comandos, status, latências e falhas, correções, riscos residuais. Bloquear publicação com dados fictícios sem identificação, custo incorreto, vazamento, quebra de autorização, falha de recuperação ou vulnerabilidade crítica/alta explorável. Antes de produção testar restauração de backup e plano de rollback.
+
+## UX prioritária — fluxo único
+Uma única busca pública por produto e cidade de entrega. Clicar em qualquer anúncio abre os detalhes e uma comparação na mesma página; quantidade começa preenchida, alternativas equivalentes atendendo a cidade são sugeridas automaticamente pelo custo total e o usuário pode escolher outra. Não criar páginas, abas ou dashboards públicos separados para comparar. A localização inicial é uma cidade sugerida/editável, não GPS obrigatório. Histórico é secundário e recolhido. Referências de mercado podem levar a ofertas equivalentes verificadas, mas não são anúncios comerciais e não geram promessa de economia. Manter demonstrações explicitamente identificadas e separadas de ofertas reais. O motor de cálculo permanece modular internamente. O comparador antigo redireciona para a busca. Testar clique em Morango, mudança de cidade, quantidade, seleção alternativa e ausência de ofertas.

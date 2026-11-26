@@ -21,7 +21,8 @@
       "Ibiúna",
       "Mairinque"
     ],
-    "validUntil": "2099-12-31T23:59:59Z"
+    "validUntil": "2099-12-31T23:59:59Z",
+    "productName": "Farinha de trigo"
   },
   {
     "id": "b",
@@ -45,7 +46,8 @@
       "Ibiúna",
       "Mairinque"
     ],
-    "validUntil": "2099-12-31T23:59:59Z"
+    "validUntil": "2099-12-31T23:59:59Z",
+    "productName": "Farinha de trigo"
   },
   {
     "id": "c",
@@ -69,7 +71,8 @@
       "Ibiúna",
       "Mairinque"
     ],
-    "validUntil": "2099-12-31T23:59:59Z"
+    "validUntil": "2099-12-31T23:59:59Z",
+    "productName": "Farinha de trigo"
   },
   {
     "id": "d",
@@ -92,6 +95,83 @@
       "São Roque",
       "Ibiúna",
       "Mairinque"
+    ],
+    "validUntil": "2099-12-31T23:59:59Z",
+    "productName": "Farinha de trigo"
+  },
+  {
+    "id": "m1",
+    "kind": "offer",
+    "demo": true,
+    "supplier": "Produtor fictício A",
+    "originCity": "Ibiúna",
+    "productId": "morango-comum",
+    "productName": "Morango",
+    "unit": "kg",
+    "packUnits": 1,
+    "minPacks": 1,
+    "stepPacks": 1,
+    "availablePacks": 100,
+    "packPriceCents": 1250,
+    "freightCents": 2000,
+    "extraCents": 0,
+    "discountCents": 0,
+    "discountMinPacks": 1,
+    "taxIncluded": true,
+    "deliveryCities": [
+      "São Roque",
+      "Ibiúna",
+      "Mairinque"
+    ],
+    "validUntil": "2099-12-31T23:59:59Z"
+  },
+  {
+    "id": "m2",
+    "kind": "offer",
+    "demo": true,
+    "supplier": "Produtor fictício B",
+    "originCity": "São Roque",
+    "productId": "morango-comum",
+    "productName": "Morango",
+    "unit": "kg",
+    "packUnits": 1,
+    "minPacks": 1,
+    "stepPacks": 1,
+    "availablePacks": 100,
+    "packPriceCents": 1400,
+    "freightCents": 0,
+    "extraCents": 0,
+    "discountCents": 0,
+    "discountMinPacks": 1,
+    "taxIncluded": true,
+    "deliveryCities": [
+      "São Roque",
+      "Mairinque"
+    ],
+    "validUntil": "2099-12-31T23:59:59Z"
+  },
+  {
+    "id": "m3",
+    "kind": "offer",
+    "demo": true,
+    "supplier": "Produtor fictício C",
+    "originCity": "Piedade",
+    "productId": "morango-comum",
+    "productName": "Morango",
+    "unit": "kg",
+    "packUnits": 1,
+    "minPacks": 1,
+    "stepPacks": 1,
+    "availablePacks": 100,
+    "packPriceCents": 1100,
+    "freightCents": 3500,
+    "extraCents": 0,
+    "discountCents": 0,
+    "discountMinPacks": 1,
+    "taxIncluded": true,
+    "deliveryCities": [
+      "Piedade",
+      "Ibiúna"
     ],
     "validUntil": "2099-12-31T23:59:59Z"
   }

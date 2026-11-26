@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {candidatesFor} from '../selection.mjs';
+const now=new Date('2026-11-26');
+const a={id:'a',kind:'offer',demo:true,supplier:'A',productId:'morango-comum',unit:'kg',packUnits:1,minPacks:1,stepPacks:1,availablePacks:100,packPriceCents:1200,freightCents:2000,extraCents:0,discountCents:0,discountMinPacks:1,taxIncluded:true,deliveryCities:['São Roque'],validUntil:'2099-01-01'};
+const b={...a,id:'b',supplier:'B',packPriceCents:1300,freightCents:0};
+test('mantém anúncio escolhido e sugere alternativa regional',()=>{const r=candidatesFor(a,[a,b,{...b,id:'c',supplier:'C',deliveryCities:['Ibiúna']}],'São Roque',10,now);assert.equal(r.anchor.offer.id,'a');assert.deepEqual(r.alternatives.map(x=>x.offer.id),['b']);assert.equal(r.alternatives[0].totalCents,13000)});
+test('não sugere mesmo fornecedor nem produto incompatível',()=>assert.equal(candidatesFor(a,[a,{...a,id:'2'},{...b,productId:'outro'}],'São Roque',1,now).alternatives.length,0));
+test('referência de mercado não vira oferta comercial',()=>{const r=candidatesFor({kind:'reference',demo:true,product:'Morango',variety:'Comum',unit:'kg'},[a,b],'São Roque',10,now);assert.equal(r.anchor,null);assert.equal(r.alternatives.length,2)});
+test('referência real sem vínculo verificado não usa demo',()=>assert.equal(candidatesFor({kind:'reference',demo:false,product:'Morango',unit:'kg'},[a,b],'São Roque',10,now).alternatives.length,0));
+test('mudança de cidade invalida oferta não atendida',()=>assert.equal(candidatesFor(a,[a,b],'Piedade',1,now).anchor,null));

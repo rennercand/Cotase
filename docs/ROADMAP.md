@@ -26,3 +26,6 @@ flowchart TD
 | 7 | Expansão industrial e novas regiões | validar novo nicho antes de expandir |
 
 O MVP atual é estático, com robôs locais e comparador demonstrativo. Não há produção ou cobrança ativa. Não construir marketplace completo antes do piloto. A sequência é proposta, não compromisso de prazo. Ver PRODUTO.md, TESTES.md e SEGURANCA.md.
+
+## UX prioritária — fluxo único
+Uma única busca pública por produto e cidade de entrega. Clicar em qualquer anúncio abre os detalhes e uma comparação na mesma página; quantidade começa preenchida, alternativas equivalentes atendendo a cidade são sugeridas automaticamente pelo custo total e o usuário pode escolher outra. Não criar páginas, abas ou dashboards públicos separados para comparar. A localização inicial é uma cidade sugerida/editável, não GPS obrigatório. Histórico é secundário e recolhido. Referências de mercado podem levar a ofertas equivalentes verificadas, mas não são anúncios comerciais e não geram promessa de economia. Manter demonstrações explicitamente identificadas e separadas de ofertas reais. O motor de cálculo permanece modular internamente. O comparador antigo redireciona para a busca. Testar clique em Morango, mudança de cidade, quantidade, seleção alternativa e ausência de ofertas.
