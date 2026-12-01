@@ -1,1 +1,116 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>Cotase — pesquisar e comparar</title></head><body><a href="index.html">Pesquisar produtos e comparar na página inicial</a></body></html>
+<!doctype html>
+<html lang="pt-BR" data-public-preview>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare o custo total de cotações comerciais confirmadas com fornecedores.">
+  <title>Cotase — Comparar cotações</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="comparar-cotacoes.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">C</span> Cotase</a>
+    <nav aria-label="Navegação principal">
+      <a href="index.html#fornecedores">Fornecedores</a>
+      <a href="agricultura-familiar.html">Compras públicas</a>
+    </nav>
+    <a class="button button-small nav-action" href="comparar.html" aria-current="page">Comparar cotações</a>
+  </header>
+  <main id="principal">
+    <section class="hero">
+      <h1>Compare suas cotações</h1>
+      <p>Escolha um produto e coloque os anúncios lado a lado. Para comparar o total, use o mesmo pedido e informe o frete de cada fornecedor.</p>
+      <p><a href="index.html#fornecedores">Buscar fornecedores da região ↗</a></p>
+      <p id="local-catalog" hidden><a id="comparison-mode" href="comparar.html?catalogo=local">Abrir catálogo local</a></p>
+    </section>
+    <section id="manual-panel" aria-label="Comparar cotações informadas">
+      <form id="manual-comparison" autocomplete="off">
+        <div class="filters order-fields">
+          <label>Produto principal<input id="manual-order" type="text" maxlength="120" list="order-products" required placeholder="Ex.: Morango"></label>
+          <datalist id="order-products"></datalist>
+          <label>Quantidade do pedido, se souber<input id="order-quantity" type="text" maxlength="70" placeholder="Ex.: 10 kg"></label>
+        </div>
+        <div id="manual-quotes" class="results quote-inputs"></div>
+        <div class="hero-actions">
+          <button id="manual-add" type="button" disabled>Adicionar fornecedor</button>
+          <button id="manual-submit" type="submit" class="primary-button" disabled>Comparar totais</button>
+        </div>
+      </form>
+      <template id="manual-quote-template">
+        <fieldset class="quote">
+          <legend>Cotação</legend>
+          <label data-field="listing-label" hidden>Anúncio ou fornecedor<select data-field="listing"></select></label>
+          <label>Fornecedor<input data-field="supplier" type="text" maxlength="120"></label>
+          <label>Variedade ou apresentação<input data-field="variant" type="text" maxlength="140" placeholder="Ex.: San Andreas ou congelado"></label>
+          <div class="freight-grid route-grid variant-fields">
+            <label>Unidade do anúncio<select data-field="unit">
+              <option value="">Selecione</option><option value="kg">Quilo (kg)</option><option value="caixa">Caixa</option>
+              <option value="bandeja">Bandeja</option><option value="unidade">Unidade</option>
+              <option value="pacote">Pacote</option><option value="saco">Saco</option>
+              <option value="g">Grama (g)</option><option value="litro">Litro</option><option value="ml">Mililitro (ml)</option>
+              <option value="maço">Maço</option><option value="dúzia">Dúzia</option>
+              <option value="cento">Cento</option><option value="tonelada">Tonelada</option>
+            </select></label>
+            <label>Preço anunciado (R$)<input data-field="unit-price" type="number" inputmode="decimal" min="0.01" max="10000000" step="0.01"></label>
+          </div>
+          <label data-field="unit-weight-label" hidden>Peso líquido da unidade anunciada (kg)<input data-field="unit-weight" type="number" inputmode="decimal" min="0.001" max="1000" step="0.001" disabled></label>
+          <p data-field="price-summary" class="muted" role="status"></p>
+          <details class="quote-step">
+            <summary>Ler preço no texto do anúncio</summary>
+            <label>Texto com produto, preço e unidade<textarea data-field="ad-text" rows="3" maxlength="8000"></textarea></label>
+            <label>Link público do anúncio ou de contato (opcional)<input data-field="ad-url" type="text" inputmode="url" maxlength="600" placeholder="https://"></label>
+            <button data-field="read-ad" type="button">Ler anúncio</button>
+            <p data-field="ad-status" class="muted" role="status"></p>
+          </details>
+          <a data-field="source" target="_blank" rel="noopener noreferrer" hidden>Ver anúncio ↗</a>
+          <a data-field="contact" target="_blank" rel="noopener noreferrer" hidden>Falar com fornecedor ↗</a>
+          <details data-field="shipping" class="quote-step" hidden>
+            <summary>Cotar frete deste fornecedor</summary>
+            <p class="muted">Os dados ficam nesta tela. Envie a solicitação ao fornecedor pelo canal de contato, se quiser.</p>
+            <div class="freight-grid route-grid">
+              <label>CEP de origem<input data-field="ship-origin" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+              <label>CEP de destino<input data-field="ship-destination" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+              <label>Peso da remessa (kg)<input data-field="ship-weight" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></label>
+              <label>Dimensões (cm, opcional)<input data-field="ship-size" type="text" maxlength="45" placeholder="Comprimento × largura × altura" autocomplete="off"></label>
+            </div>
+            <button data-field="ship-prepare" type="button">Preparar pedido de frete</button>
+            <p data-field="ship-status" class="muted" role="status"></p>
+            <label data-field="ship-message-label" hidden>Mensagem para enviar ao fornecedor<textarea data-field="ship-message" rows="5" readonly></textarea></label>
+            <p><a data-field="ship-contact" target="_blank" rel="noopener noreferrer" hidden>Abrir contato ↗</a></p>
+            <p class="muted">Para hortifrúti fresco, confirme se a entrega exige refrigeração.</p>
+            <p><a href="frete.html#address-search" target="_blank" rel="noopener noreferrer">Buscar CEP por endereço no ViaCEP ↗</a></p>
+          </details>
+          <label>Mercadoria para o pedido (R$)<input data-field="products" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01"></label>
+          <label>Frete e encargos do pedido (R$)<input data-field="extras" type="number" inputmode="decimal" min="0" max="1000000" step="0.01"></label>
+          <p class="muted">Informe zero se o fornecedor confirmar que não há custo adicional.</p>
+          <button data-field="remove" type="button">Remover</button>
+        </fieldset>
+      </template>
+      <section id="unit-comparison" aria-labelledby="unit-comparison-title" hidden>
+        <h2 id="unit-comparison-title" class="subheading">Preços por apresentação</h2>
+        <p id="unit-status" class="muted"></p>
+        <div id="unit-results" class="results"></div>
+      </section>
+      <h2 class="subheading">Custo total</h2>
+      <p id="manual-status" role="status" class="muted">Adicione pelo menos duas cotações completas para comparar.</p>
+      <div id="manual-results" class="results"></div>
+    </section>
+    <section id="local-panel" hidden aria-label="Catálogo local autorizado">
+      <div id="status" role="status">Carregando catálogo privado…</div>
+      <form id="request" class="filters compare-filters">
+        <label>Produto e condição de pagamento<select id="product"></select></label>
+        <label><span id="quantity-label">Quantidade</span><input type="number" id="quantity" min="1" max="1000000" step="1" required></label>
+        <label>Cidade<select id="city"></select></label>
+        <button class="primary-button" id="compare-button" type="submit" disabled>Comparar catálogo</button>
+      </form>
+      <h2 class="subheading">Ofertas comparáveis</h2>
+      <div id="results" class="results" aria-live="polite"></div>
+      <h2 class="subheading">Condições pendentes</h2>
+      <div id="excluded"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">C</span> Cotase</a><span>Fornecedores, cotações e frete.</span></footer>
+</body>
+</html>

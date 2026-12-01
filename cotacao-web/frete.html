@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR" data-public-preview>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cotase — Cotação de frete</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="frete-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">C</span> Cotase</a>
+    <nav aria-label="Navegação principal">
+      <a href="index.html#fornecedores">Fornecedores</a>
+      <a href="agricultura-familiar.html">Compras públicas</a>
+      <a href="frete.html" aria-current="page">Frete</a>
+    </nav>
+    <a class="button button-small nav-action" href="comparar.html">Comparar cotações <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="principal">
+    <section class="hero">
+      <h1>Cotação de frete</h1>
+      <p>Consulte preço e prazo estimados por transportadora para uma rota e a embalagem da sua remessa.</p>
+    </section>
+
+    <form id="freight" class="freight-form quote" autocomplete="off">
+      <fieldset>
+        <legend>Rota</legend>
+        <div class="freight-grid route-grid">
+          <div>
+            <label for="origin">CEP de origem</label>
+            <div class="field-action">
+              <input id="origin" inputmode="numeric" pattern="[0-9]{5}-?[0-9]{3}" maxlength="9" placeholder="00000-000" required>
+              <button type="button" data-lookup="origin">Consultar</button>
+            </div>
+            <p id="origin-address" class="muted" role="status"></p>
+          </div>
+          <div>
+            <label for="destination">CEP de destino</label>
+            <div class="field-action">
+              <input id="destination" inputmode="numeric" pattern="[0-9]{5}-?[0-9]{3}" maxlength="9" placeholder="00000-000" required>
+              <button type="button" data-lookup="destination">Consultar</button>
+            </div>
+            <p id="destination-address" class="muted" role="status"></p>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset id="cargo-fields">
+        <legend>Tipo de carga</legend>
+        <label for="cargo-type">O que será enviado?</label>
+        <select id="cargo-type" required>
+          <option value="">Selecione</option>
+          <option value="standard">Mercadoria não perecível e aceita pela transportadora</option>
+          <option value="restricted">Alimento fresco, perecível, caseiro ou carga refrigerada</option>
+        </select>
+        <p id="cargo-status" class="muted" role="status"></p>
+      </fieldset>
+      <fieldset id="package-fields" hidden>
+        <legend>Embalagem</legend>
+        <div class="freight-grid package-grid">
+          <label>Volumes iguais<input id="package-count" type="number" min="1" max="10" value="1" required></label>
+          <label>Peso por volume (kg)<input id="package-weight" type="number" min="0.01" max="100" step="0.01" required></label>
+          <label>Comprimento (cm)<input id="package-length" type="number" min="0.1" max="300" step="0.1" required></label>
+          <label>Largura (cm)<input id="package-width" type="number" min="0.1" max="300" step="0.1" required></label>
+          <label>Altura (cm)<input id="package-height" type="number" min="0.1" max="300" step="0.1" required></label>
+          <label>Valor declarado por volume (R$)<input id="package-value" type="number" min="0" max="100000" step="0.01" required></label>
+        </div>
+      </fieldset>
+      <div class="freight-actions">
+        <button id="quote-button" class="primary-button" type="submit" hidden>Cotar com transportadoras</button>
+        <a href="#address-search">Buscar CEP por endereço</a>
+      </div>
+      <p id="freight-status" class="muted" role="status"></p>
+    </form>
+
+    <div id="freight-results" class="results"></div>
+    <aside id="shipping-alternatives" class="freight-alternatives" hidden>
+      <p>Para cotar mercadoria aceita pelo serviço, use as calculadoras das transportadoras e confirme as condições do envio.</p>
+      <nav aria-label="Calculadoras externas">
+        <a href="https://lp.melhorenvio.com.br/calculadora-melhor/" target="_blank" rel="noopener noreferrer">Melhor Envio</a>
+        <a href="https://www2.correios.com.br/sistemas/precosprazos/default.cfm" target="_blank" rel="noopener noreferrer">Correios</a>
+      </nav>
+    </aside>
+
+    <section id="address-search" class="freight-address" aria-labelledby="address-title">
+      <h2 id="address-title">Buscar CEP por endereço</h2>
+      <form id="address-form" class="quote" autocomplete="off">
+        <div class="freight-grid address-grid">
+          <label>UF<input id="address-state" value="SP" minlength="2" maxlength="2" pattern="[A-Za-z]{2}" required></label>
+          <label>Cidade<input id="address-city" list="pilot-cities" minlength="3" maxlength="80" required></label>
+          <label>Rua ou avenida<input id="address-street" minlength="3" maxlength="100" required></label>
+        </div>
+        <datalist id="pilot-cities"><option value="Ibiúna"><option value="Mairinque"><option value="Piedade"><option value="São Roque"></datalist>
+        <button id="address-button" type="submit">Buscar no ViaCEP</button>
+        <p id="address-status" class="muted" role="status"></p>
+        <ul id="address-results" class="address-results"></ul>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">C</span> Cotase</a><span>Consulta de CEP pelo ViaCEP. Estimativas sujeitas à confirmação da transportadora.</span></footer>
+</body>
+</html>

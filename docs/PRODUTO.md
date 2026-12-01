@@ -1,5 +1,8 @@
 # Cotase — inteligência de compras B2B
 
+> Direção atual (30/11/2026): o pilar central é conectar compradores e fornecedores, com busca, produtos, preços disponíveis e contato. Comparação e frete são secundários. Veja docs/FRONTEND.md na raiz do repositório; essa direção prevalece sobre as prioridades anteriores abaixo.
+
+
 **Posicionamento:** A Cotase encontra a maneira mais econômica de abastecer seu negócio. Comparador de custo efetivo entre fornecedores, com rede comercial como consequência; não ERP, marketplace genérico ou dropshipping. Independente da CandTech.
 
 ## Hipótese a validar
@@ -19,3 +22,4 @@ Percentual de buscas com pelo menos duas ofertas válidas e comparáveis; idade 
 
 ## UX prioritária — fluxo único
 Uma única busca pública por produto e cidade de entrega. Clicar em qualquer anúncio abre os detalhes e uma comparação na mesma página; quantidade começa preenchida, alternativas equivalentes atendendo a cidade são sugeridas automaticamente pelo custo total e o usuário pode escolher outra. Não criar páginas, abas ou dashboards públicos separados para comparar. A localização inicial é uma cidade sugerida/editável, não GPS obrigatório. Histórico é secundário e recolhido. Referências de mercado podem levar a ofertas equivalentes verificadas, mas não são anúncios comerciais e não geram promessa de economia. Manter demonstrações explicitamente identificadas e separadas de ofertas reais. O motor de cálculo permanece modular internamente. O comparador antigo redireciona para a busca. Testar clique em Morango, mudança de cidade, quantidade, seleção alternativa e ausência de ofertas.
+

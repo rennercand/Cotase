@@ -1,24 +1,31 @@
 # Cotase
 
-Comparador de custo real de abastecimento B2B, independente da CandTech. Monorepositório privado com três módulos independentes: robô Python, site estático e prospecção interna.
+Conecta quem procura produtos a quem fornece em Ibiúna, Piedade, São Roque e Mairinque. O diretório mostra fornecedores, produtos, preços disponíveis e contatos públicos. Projeto independente da CandTech.
 
-## Teste local
-```bash
-cd cotacao-robo
-python -m unittest -v
-python coletor.py --demo --out data/demo.json
-cd ../cotacao-web
-python -m http.server 8000
-```
-Abra http://localhost:8000. A amostra do site é fictícia.
+## Site
 
-Leia [CONTEXTO_CODEX.md](CONTEXTO_CODEX.md), [FONTES.md](cotacao-robo/FONTES.md) e os AGENTS.md. Nenhum deploy ou cron está ativo. Não alterar CandTech.
+Site estático em cotacao-web. Busca por produto e cidade, filtros de produtores/lojas, contatos em destaque e favoritos locais. Comparação de cotações, frete e compras públicas são recursos secundários.
 
-## Prospecção interna
-Veja [cotase-leads/README.md](cotase-leads/README.md) e [estratégia de aquisição](cotase-leads/ESTRATEGIA_LEADS.md). Execute `cd cotase-leads && python -m unittest -v && python leads.py --demo`. Saídas locais privadas em exports/; nenhum contato automático.
+Execute: python -m http.server 8000 --bind 127.0.0.1 --directory cotacao-web
 
-## Direção do produto
-Leia [PRODUTO](docs/PRODUTO.md), [ROADMAP](docs/ROADMAP.md), [TESTES](docs/TESTES.md) e [SEGURANÇA](docs/SEGURANCA.md). Compare ofertas fictícias em `/index.html`; referências públicas não são ofertas. Execute `node --test cotacao-web/tests/*.test.mjs` na raiz.
+Abra http://127.0.0.1:8000. Para editar textos, visual e catálogo, consulte [FRONTEND](docs/FRONTEND.md). O projeto Vercel é cotase, com domínio https://cotase.vercel.app. A versão publicada anterior foi recuperada e incorporada ao código do diretório; detalhes em FRONTEND.md.
 
-## UX prioritária — fluxo único
-Uma única busca pública por produto e cidade de entrega. Clicar em qualquer anúncio abre os detalhes e uma comparação na mesma página; quantidade começa preenchida, alternativas equivalentes atendendo a cidade são sugeridas automaticamente pelo custo total e o usuário pode escolher outra. Não criar páginas, abas ou dashboards públicos separados para comparar. A localização inicial é uma cidade sugerida/editável, não GPS obrigatório. Histórico é secundário e recolhido. Referências de mercado podem levar a ofertas equivalentes verificadas, mas não são anúncios comerciais e não geram promessa de economia. Manter demonstrações explicitamente identificadas e separadas de ofertas reais. O motor de cálculo permanece modular internamente. O comparador antigo redireciona para a busca. Testar clique em Morango, mudança de cidade, quantidade, seleção alternativa e ausência de ofertas.
+## Próximos passos
+
+Bot para localizar fornecedores e WhatsApp para consultas, cadastro e atualização de produtos. Esses fluxos ainda não estão ativos. O objetivo do piloto é facilitar conexões reais entre 10–20 participantes; comparação avançada e monetização ficam para depois.
+
+## Módulos existentes
+
+- cotacao-robo: importação Python de referências de mercado, ainda experimental para fonte real.
+- cotase-leads: prospecção interna, com saídas privadas. Não publica listas nem envia mensagens.
+- Os módulos e dados demonstrativos antigos são mantidos separadamente; não são usados como ofertas reais no diretório.
+
+## Testes
+
+node --test cotacao-web/tests/*.test.mjs
+
+python -m unittest discover -s cotacao-robo -v
+
+python -m unittest discover -s cotase-leads -v
+
+Consulte [TESTES](docs/TESTES.md) e [SEGURANÇA](docs/SEGURANCA.md). Valide fontes, unidades e validade antes de publicar preços. Não alterar CandTech.

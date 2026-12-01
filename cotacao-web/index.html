@@ -1,8 +1,124 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Encontre produtos e compare fornecedores na sua cidade."><title>Cotase — encontre e compare</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head><body>
-<header><div class="brand"><span class="mark">C</span> Cotase</div><span class="muted">Encontre. Compare. Economize.</span></header><main>
-<section class="hero"><h1>O que você precisa comprar?</h1><p>Encontre produtos e compare preços de fornecedores que atendem sua região.</p><div id="status" role="status">Carregando preços…</div></section>
-<section class="filters simple-search"><label>Produto<input id="query" type="search" placeholder="Ex.: morango"></label><label>Cidade de entrega<select id="city"><option>São Roque</option><option>Ibiúna</option><option>Mairinque</option><option>Piedade</option></select></label></section>
-<div class="sectionhead"><h2>Produtos e preços</h2><span class="muted" id="count"></span></div><div id="results" class="results"></div>
-<dialog id="detail"><div class="sectionhead"><h2 id="detail-title"></h2><button id="close" type="button" aria-label="Fechar comparação">Fechar</button></div><div id="selected"></div><div class="filters simple-search"><label>Quantidade <span id="unit"></span><input id="quantity" type="number" min="1" max="1000000" step="1" value="1"></label><label>Comparar com<select id="alternative"></select></label></div><p id="note" role="status"></p><div id="pair" class="results"></div><details id="history" hidden><summary>Histórico de preços</summary><table><thead><tr><th>Data</th><th>Preço</th></tr></thead><tbody id="history-rows"></tbody></table></details></dialog>
-</main><footer>Referências de mercado não são ofertas de compra. Confira a fonte e as condições antes de negociar.</footer></body></html>
+<html lang="pt-BR" data-public-preview>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Encontre produtores e fornecedores em Ibiúna, Piedade, São Roque e Mairinque. Veja produtos, consulte preços e fale direto com quem vende.">
+  <meta name="theme-color" content="#193c30">
+  <title>Cotase — Boas conexões, perto de você</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="diretorio.css">
+  <script type="module" src="comercio-ui.mjs"></script>
+</head>
+<body class="directory-page">
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Cotase, início"><span class="mark" aria-hidden="true">c.</span>cotase<span class="brand-dot">.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#fornecedores" aria-current="page">Explorar fornecedores</a>
+      <a href="#como-funciona">Como funciona</a>
+    </nav>
+    <button id="saved-toggle" class="saved-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Salvos <span id="saved-count">0</span></button>
+  </header>
+  <main id="principal">
+    <section class="connection-hero" aria-labelledby="hero-title">
+      <div class="connection-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> FEITO PARA CONECTAR A REGIÃO</p>
+        <h1 id="hero-title">Quem você procura<br>pode estar <em>bem perto.</em></h1>
+        <p class="hero-description">Encontre quem produz, descubra o que vende e fale direto com o fornecedor. Uma boa conexão começa aqui.</p>
+        <p class="region-caption"><span aria-hidden="true">↳</span> Ibiúna · Piedade · São Roque · Mairinque</p>
+      </div>
+      <div class="region-art" aria-hidden="true">
+        <span class="art-label">DA NOSSA REGIÃO</span>
+        <svg viewBox="0 0 360 250" focusable="false">
+          <defs><pattern id="field" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0V22" stroke="#91ac75" stroke-width="2"/></pattern></defs>
+          <circle cx="265" cy="72" r="29" fill="#dce995"/>
+          <path d="M0 170Q88 65 190 148T360 130V250H0Z" fill="#49684b"/>
+          <path d="M0 208Q124 128 242 180T360 175V250H0Z" fill="#78915c"/>
+          <path d="M0 208Q124 128 242 180T360 175V250H0Z" fill="url(#field)"/>
+          <path d="M10 130Q140 18 282 110" fill="none" stroke="#dce995" stroke-dasharray="4 7" opacity=".6"/>
+          <g fill="#f6f5ec" stroke="#193c30" stroke-width="5"><circle cx="58" cy="102" r="8"/><circle cx="164" cy="69" r="8"/><circle cx="278" cy="107" r="8"/></g>
+          <path d="M185 250Q160 195 221 164" fill="none" stroke="#e4e5bd" stroke-width="17"/>
+        </svg>
+        <div class="art-caption"><span>Mais perto de quem produz.</span><span>↗</span></div>
+      </div>
+    </section>
+    <form id="search-form" class="directory-search" role="search" aria-label="Buscar fornecedores">
+      <label class="search-product" for="commerce-query"><span>O que você está procurando?</span><div class="input-wrap"><span aria-hidden="true">⌕</span><input id="commerce-query" type="search" placeholder="Produto ou nome do fornecedor" autocomplete="off"></div></label>
+      <label class="search-city" for="commerce-city"><span>Em qual cidade?</span><select id="commerce-city"><option value="">Toda a região</option></select></label>
+      <button class="search-button" type="submit">Encontrar fornecedores <span aria-hidden="true">↗</span></button>
+    </form>
+    <div class="quick-search" aria-label="Atalhos de produtos"><span>Explore:</span>
+      <button type="button" data-query="" aria-pressed="true">Todos</button>
+      <button type="button" data-query="morango" aria-pressed="false">Morango</button>
+      <button type="button" data-query="alface" aria-pressed="false">Alface</button>
+      <button type="button" data-query="banana" aria-pressed="false">Banana</button>
+      <button type="button" data-query="tomate" aria-pressed="false">Tomate</button>
+      <button type="button" data-query="cogumelo" aria-pressed="false">Cogumelos</button>
+    </div>
+    <section id="fornecedores" class="supplier-section" aria-labelledby="commerce-heading">
+      <div class="directory-sectionhead"><div><p class="eyebrow">ENCONTRE SUA PRÓXIMA CONEXÃO</p><h2 id="commerce-heading">Fornecedores por perto<span>.</span></h2></div><p id="commerce-status" class="results-heading" role="status" aria-live="polite">Buscando fornecedores…</p></div>
+      <div class="directory-toolbar">
+        <div class="supplier-tabs" role="group" aria-label="Tipo de fornecedor">
+          <button type="button" data-kind="all" aria-pressed="true">Todos</button>
+          <button type="button" data-kind="producer" aria-pressed="false">Produtores</button>
+          <button type="button" data-kind="store" aria-pressed="false">Lojas e mercados</button>
+        </div>
+        <label class="channel-filter" for="commerce-channel"><span class="sr-only">Filtrar por informação de preço</span><select id="commerce-channel"><option value="">Todos os preços</option><option value="published">Preço publicado na fonte</option><option value="observed">Preço registrado em loja</option><option value="catalog">Catálogo disponível</option><option value="contact">Sob consulta</option></select></label>
+      </div>
+      <div class="active-search"><p id="filter-summary" class="muted">Explore os fornecedores da região.</p><button id="clear-filters" type="button" hidden>Limpar filtros ×</button></div>
+      <div id="commerce-results" class="results" aria-busy="true"></div>
+      <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>Nenhum fornecedor por aqui ainda.</h3><p>Experimente outro produto ou amplie a busca para toda a região.</p><button id="empty-reset" type="button">Ver todos os fornecedores ↗</button></div>
+      <div class="directory-notes"><p id="commerce-price-note" hidden>Os preços registrados têm data de referência. Confirme preço e estoque com o fornecedor. Fonte: <a href="https://www.precomelhor.com.br/" target="_blank" rel="noopener noreferrer">PreçoMelhor ↗</a></p><p id="commerce-date"></p></div>
+    </section>
+    <section id="como-funciona" class="how-it-works" aria-labelledby="how-title"><div class="how-intro"><p class="eyebrow">MENOS CAMINHO. MAIS CONEXÃO.</p><h2 id="how-title">Do que você precisa<br>a quem pode fornecer.</h2></div><ol><li><span>01</span><div><h3>Encontre</h3><p>Busque um produto e escolha a cidade que faz sentido para você.</p></div></li><li><span>02</span><div><h3>Conheça</h3><p>Veja o que o fornecedor oferece e consulte os preços disponíveis.</p></div></li><li><span>03</span><div><h3>Converse</h3><p>Abra o contato e combine a compra diretamente com quem vende.</p></div></li></ol></section>
+    <div class="extra-tools"><span>Já tem suas cotações?</span><a href="comparar.html">Comparar preços e frete ↗</a><a href="agricultura-familiar.html">Consultar compras públicas ↗</a></div>
+  </main>
+  <dialog id="product-comparison" class="product-dialog" aria-labelledby="product-comparison-title">
+    <header class="product-dialog-header">
+      <h2 id="product-comparison-title">Comparar produtos</h2>
+      <form method="dialog"><button type="submit">Fechar</button></form>
+    </header>
+    <div class="product-dialog-body">
+      <div class="product-comparison-fields">
+            <label for="comparison-product">Produto para comparar<select id="comparison-product"></select></label>
+            <label for="comparison-option">Outra oferta ou fornecedor<select id="comparison-option"></select></label>
+      </div>
+      <div class="product-comparison-grid">
+        <section class="product-comparison-column" aria-label="Produto selecionado">
+          <h3>Produto selecionado</h3>
+          <div id="comparison-first"></div>
+        </section>
+        <section class="product-comparison-column" aria-label="Segunda opção">
+          <h3>Segunda opção</h3>
+          <div id="comparison-second"></div>
+        </section>
+      </div>
+      <p id="comparison-feedback" class="product-dialog-feedback" role="status"></p>
+      <a id="comparison-order" class="button" href="comparar.html">Comparar pedido com frete</a>
+    </div>
+  </dialog>
+  <template id="comparison-item">
+    <article class="comparison-item">
+      <p data-part="title" class="comparison-item-title"></p>
+      <p data-part="supplier" class="muted"></p>
+      <p data-part="price" class="comparison-item-price"></p>
+      <p data-part="basis" class="muted" hidden></p>
+      <p data-part="origin" class="comparison-item-origin muted"></p>
+      <div data-part="manual" class="comparison-manual" hidden>
+        <label>Preço informado (R$)<input data-part="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" autocomplete="off"></label>
+        <label>Unidade<select data-part="unit" aria-label="Unidade">
+          <option value="">Selecione</option><option value="kg">Quilo</option><option value="unidade">Unidade</option>
+          <option value="caixa">Caixa</option><option value="bandeja">Bandeja</option><option value="embalagem">Outra embalagem</option>
+        </select></label>
+        <label data-part="weight-label" hidden>Peso líquido (kg)<input data-part="weight" type="number" inputmode="decimal" min="0.001" max="1000" step="0.001" autocomplete="off"></label>
+      </div>
+      <div class="comparison-links">
+        <a data-part="source" target="_blank" rel="noopener noreferrer">Ver fonte ↗</a>
+        <a data-part="contact" target="_blank" rel="noopener noreferrer">Falar com fornecedor ↗</a>
+      </div>
+    </article>
+  </template>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">c.</span>cotase.</a><span>Conectando quem procura a quem fornece.</span><a href="#principal">Voltar ao início ↑</a></footer>
+</body>
+</html>

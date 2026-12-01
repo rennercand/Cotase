@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "local_commerce_directory",
+  "checkedOn": "2026-11-26",
+  "sources": [
+    {
+      "id": "sonda-piedade",
+      "name": "Sonda Supermercados — Piedade",
+      "city": "Piedade",
+      "type": "Supermercado",
+      "channel": "contact",
+      "products": ["Hortifrúti", "Mercearia"],
+      "url": "https://sondadelivery.com.br/delivery/LojasFisicas#:~:text=Piedade%2FSP"
+    },
+    {
+      "id": "estancia-sao-roque",
+      "name": "Estância Supermercados",
+      "city": "São Roque",
+      "type": "Supermercado",
+      "channel": "catalog",
+      "products": ["Hortifrúti"],
+      "url": "https://estanciasupermercados.com.br/ofertas/"
+    },
+    {
+      "id": "supermercados-mairinque",
+      "name": "Mairinque Supermercados",
+      "city": "Mairinque",
+      "type": "Supermercado",
+      "channel": "published",
+      "products": ["Hortifrúti", "Alimentos", "Mercearia"],
+      "url": "https://www.mairinquesupermercados.com.br/",
+      "contactUrl": "https://linktr.ee/mairinquesupermercados"
+    },
+    {
+      "id": "pedra-branca-ibiuna",
+      "name": "Sítio Pedra Branca",
+      "city": "Ibiúna",
+      "type": "Anúncio de produtor",
+      "channel": "published",
+      "products": ["Cogumelos", "Shiitake"],
+      "url": "https://www.mfrural.com.br/detalhe/215783/cogumelos"
+    },
+    {
+      "id": "supermercados-sao-roque-ibiuna",
+      "name": "São Roque Supermercados — Ibiúna Centro",
+      "city": "Ibiúna",
+      "type": "Supermercado",
+      "channel": "catalog",
+      "products": ["Hortifrúti", "Mercearia"],
+      "url": "https://www.smsr.com.br/sr/ofertas/",
+      "contactUrl": "https://form.jotform.com/211574581111650"
+    },
+    {
+      "id": "morango-piedade",
+      "name": "Produtor de morango",
+      "city": "Piedade",
+      "type": "Anúncio de produtor",
+      "channel": "published",
+      "products": ["Morango San Andreas"],
+      "url": "https://www.mfrural.com.br/detalhe/902931/morango-san-andreas-direto-do-produtor-pedido-minimo-de-300-caixas"
+    },
+    {
+      "id": "morangos-brasil",
+      "name": "Morangos Brasil Agricultura",
+      "city": "Piedade",
+      "type": "Produtor",
+      "channel": "contact",
+      "products": ["Morango fresco", "Morango congelado"],
+      "url": "https://produtoorganico.com.br/produtor/morangos-brasil-agricultura-ltda-753920"
+    },
+    {
+      "id": "alface-piedade",
+      "name": "Produtora de alface",
+      "city": "Piedade",
+      "type": "Anúncio de produtora",
+      "channel": "published",
+      "products": ["Alface"],
+      "url": "https://www.mfrural.com.br/detalhe/965982/alface-produtor"
+    },
+    {
+      "id": "vinhos-sao-roque",
+      "name": "Vinhos de São Roque",
+      "city": "São Roque",
+      "type": "Loja de produtos regionais",
+      "channel": "published",
+      "products": ["Suco de uva integral"],
+      "url": "https://vinhosdesaoroque.com.br/suco-de-uva-tinto-integral-1l-rilavida"
+    },
+    {
+      "id": "hortalicas-dterra",
+      "name": "Hortaliças D’Terra",
+      "city": "Ibiúna",
+      "type": "Produtor",
+      "channel": "catalog",
+      "products": ["Alface", "Acelga", "Couve", "Repolho", "Espinafre"],
+      "url": "https://www.hortalicasdaterra.com/category/hortali%C3%A7as",
+      "contactUrl": "https://www.hortalicasdaterra.com/#:~:text=Fale%20conosco"
+    },
+    {
+      "id": "saibai-piedade",
+      "name": "Empório Saibai",
+      "city": "Piedade",
+      "type": "Produtor",
+      "channel": "contact",
+      "products": ["Alcachofra", "Conservas de alcachofra"],
+      "url": "https://emporiosaibai.com.br/pages/contato"
+    },
+    {
+      "id": "sitio-novo-mundo",
+      "name": "Sítio Novo Mundo",
+      "city": "Ibiúna",
+      "type": "Produtor",
+      "channel": "contact",
+      "products": ["Cestas orgânicas", "Verduras", "Frutas", "Legumes"],
+      "url": "https://sitionovomundo.com.br/cestas-organicas/"
+    }
+  ]
+}
