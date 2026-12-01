@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR" data-public-preview>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Preços homologados no PNCP em compras públicas de alimentos, com fonte por item.">
+  <title>Cotase — Agricultura familiar</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="agricultura-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">C</span> Cotase</a>
+    <nav aria-label="Navegação principal">
+      <a href="index.html#fornecedores">Fornecedores</a>
+      <a href="agricultura-familiar.html" aria-current="page">Compras públicas</a>
+    </nav>
+    <a class="button button-small nav-action" href="comparar.html">Comparar cotações <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="principal">
+    <section class="hero">
+      <p class="eyebrow">Compras públicas · PNCP</p>
+      <h1>Preços da agricultura familiar</h1>
+      <p>Pesquise preços homologados em compras públicas de alimentos. Cada valor se refere à quantidade, à unidade e às condições do edital.</p>
+    </section>
+    <section class="filters family-filters" aria-label="Filtros de compras públicas">
+      <label>Produto ou fornecedor<input id="family-query" type="search" placeholder="Ex.: tomate, COOPPHIR"></label>
+      <label>Município comprador<select id="family-city"><option value="">Todos</option></select></label>
+    </section>
+    <section class="market-table" aria-label="Resultados homologados">
+      <p id="family-table-status" class="muted" role="status">Carregando resultados do PNCP…</p>
+      <div class="research-table" tabindex="0" role="region" aria-label="Tabela de preços homologados">
+        <table>
+          <thead><tr><th scope="col">Produto</th><th scope="col">Fornecedor</th><th scope="col">Preço por unidade</th><th scope="col">Quantidade</th><th scope="col">Homologação</th><th scope="col">Município comprador</th><th scope="col">Fonte</th></tr></thead>
+          <tbody id="family-table-rows"></tbody>
+        </table>
+      </div>
+      <div class="table-actions">
+        <button type="button" id="family-more" hidden>Mostrar mais resultados</button>
+      </div>
+    </section>
+    <p class="source-note muted">A disponibilidade e as condições de uma compra comercial devem ser confirmadas com o fornecedor. <a href="https://www.gov.br/pncp/pt-br/acesso-a-informacao/copy_of_dados-abertos">Dados abertos do PNCP</a></p>
+    <noscript><p>Ative o JavaScript para filtrar a tabela ou consulte o <a href="https://pncp.gov.br/">Portal Nacional de Contratações Públicas</a>.</p></noscript>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">C</span> Cotase</a><span>Preços, condições de compra e frete.</span></footer>
+</body>
+</html>
